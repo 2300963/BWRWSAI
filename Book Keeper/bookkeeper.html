@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BWRWSAI — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="bookkeeper.css">
+</head>
+<body>
+<div id="toast-root"></div>
+<nav class="topnav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C7 2 3 9 3 13s4 9 9 9 9-5 9-9-4-11-9-11z"/></svg></div>
+    <span class="nav-brand">BWRWSAI</span>
+  </div>
+  <span class="nav-badge">Bookkeeper</span>
+  <div class="nav-tabs">
+    <a href="bookkeeper.html" class="nav-tab active">Billing Logs</a>
+    <a href="invoices-list.html" class="nav-tab ">Invoices</a>
+    <a href="customer.html" class="nav-tab ">Customers</a>
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-search">
+    <input type="text" placeholder="Search..." oninput="handleSearch(this.value)" />
+  </div>
+  <div class="nav-user">
+    <div class="nav-avatar">B</div>
+    <div class="nav-user-info">
+      <div class="nav-user-name">Bookkeeper</div>
+      <div class="nav-user-role">Billing Officer</div>
+    </div>
+  </div>
+  <a href="../Signup/index.html" class="logout-btn">Logout</a>
+</nav>
+<main class="main">
+    <div class="page-header">
+      <div><h1>Billing & Invoice Logs</h1><p>All active and past billing records</p></div>
+      <button class="btn-primary" onclick="openModal('bill-modal')">+ Create New Bill</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Total Bills</div><div class="stat-value" id="stat-total">0</div></div>
+      <div class="stat-card"><div class="stat-label">Paid Bills</div><div class="stat-value" id="stat-paid" style="color:var(--green)">0</div></div>
+      <div class="stat-card"><div class="stat-label">Pending Bills</div><div class="stat-value" id="stat-pending" style="color:var(--amber)">0</div></div>
+      <div class="stat-card"><div class="stat-label">Total Collected</div><div class="stat-value" id="stat-collected" style="color:var(--green)">₱0.00</div></div>
+    </div>
+    <div class="card"><div class="table-wrap"><table><thead><tr><th>Dog Tag</th><th>Date</th><th>Customer</th><th>Reading</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="billing-table-body"></tbody></table></div></div>
+</main>
+
+<div class="modal-overlay" id="bill-modal"><div class="modal-card"><h2 class="f-label">Generate New Bill</h2><label class="f-label">Customer Name</label><input type="text" id="bill-customer" class="f-input" placeholder="Juan Dela Cruz"><div style="display:flex; gap:10px"><div style="flex:1"><label class="f-label">Reading (m³)</label><input type="number" id="bill-reading" class="f-input" value="0"></div><div style="flex:1"><label class="f-label">Rate (₱)</label><input type="number" id="bill-rate" class="f-input" value="12.50"></div></div><div class="modal-actions"><button class="btn-cancel" onclick="closeModal('bill-modal')">Cancel</button><button class="btn-submit" onclick="submitBill()">Generate</button></div></div></div>
+
+<script src="bookkeeper.js"></script>
+</body>
+</html>

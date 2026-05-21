@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice - UtilityPay</title><link rel="stylesheet" href="bookkeeper.css">
+</head>
+<body style="background:var(--bg)">
+    <nav class="navbar no-print topnav" style="margin-bottom:20px">
+        <div class="nav-logo"><div class="nav-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2C7 2 3 9 3 13s4 9 9 9 9-5 9-9-4-11-9-11z"/></svg></div><span class="nav-brand">BWRWSAI</span></div>
+        <div class="nav-spacer"></div><a href="bookkeeper.html" class="btn-view">Back to Logs</a>
+    </nav>
+    <div class="invoice-box">
+        <div class="inv-header"><div><h1 style="margin:0; color:var(--blue);">INVOICE</h1><p style="margin:5px 0;">Utility Billing Services</p></div><div style="text-align: right;"><p><strong>Date:</strong> <span id="dt"></span></p></div></div>
+        <h3>Billed To: <span id="cn"></span></h3>
+        <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+            <thead style="background:var(--bg);"><tr><th style="padding:12px; text-align:left;">Usage</th><th style="padding:12px; text-align:left;">Reading</th><th style="padding:12px; text-align:left;">Rate</th><th style="padding:12px; text-align:left;">Total</th></tr></thead>
+            <tbody><tr><td style="padding:12px; border-bottom:1px solid #eee;">Water Service</td><td style="padding:12px; border-bottom:1px solid #eee;" id="rd"></td><td style="padding:12px; border-bottom:1px solid #eee;" id="rt"></td><td style="padding:12px; border-bottom:1px solid #eee;" id="tt"></td></tr></tbody>
+        </table>
+        <h2 style="text-align:right; margin-top:30px;">Total Amount: <span id="ft" style="color:var(--blue);"></span></h2>
+    </div>
+    <div style="text-align:center; margin-bottom: 50px;" class="no-print"><button class="btn-primary" style="margin:auto" onclick="window.print()">Print Invoice</button></div>
+    <script>
+        const p = new URLSearchParams(window.location.search);
+        document.getElementById('cn').innerText = p.get('customer') || "N/A";
+        document.getElementById('rd').innerText = (p.get('reading') || "0") + " m³";
+        document.getElementById('rt').innerText = "₱" + (p.get('rate') || "0.00");
+        document.getElementById('tt').innerText = "₱" + (p.get('total') || "0.00");
+        document.getElementById('ft').innerText = "₱" + (p.get('total') || "0.00");
+        document.getElementById('dt').innerText = new Date().toLocaleDateString();
+    </script>
+</body></html>
